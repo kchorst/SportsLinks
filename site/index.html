@@ -7,19 +7,22 @@
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f4;--fg:#14201c;--card:#fff;--line:#cfd8d4;--turf:#14694a;--fav:#e8a100}
 @media(prefers-color-scheme:dark){:root{--bg:#101714;--fg:#e8efec;--card:#19231f;--line:#304039;--turf:#62c79f}}
-body{margin:0 auto;max-width:960px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
+body{margin:0 auto;max-width:1000px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
 h1{margin:0;font-size:2rem;font-stretch:condensed;border-bottom:6px solid var(--turf)}
-h2{color:var(--turf);margin:28px 0 8px}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:3px solid var(--turf);margin:16px 0 12px}
+#tabs button{font-size:1.15rem;font-weight:700;border-radius:8px 8px 0 0;border-bottom:0;padding:8px 14px}
+#tabs button[aria-selected=true]{background:var(--turf);color:var(--bg)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
 button,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
 button{cursor:pointer}button[aria-pressed=true]{border-color:var(--turf);box-shadow:inset 0 -3px var(--turf)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
 .panel label{display:block}.off{opacity:.5}textarea{width:100%;box-sizing:border-box;min-height:110px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
 article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 article.fav{border:3px solid var(--fav)}
 article img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-article div{padding:8px 10px}article p{margin:6px 0}a{color:var(--turf)}small{opacity:.75}
+article div{padding:6px 8px}article p{margin:4px 0;font-size:.85rem}article h3{margin:0;padding:6px 8px;font-size:1.15rem;line-height:1.2}article button{font-size:.8rem;padding:2px 6px}a{color:var(--turf)}small{opacity:.75}
 #toast{position:fixed;bottom:16px;left:16px}
 </style>
 </head>
@@ -28,6 +31,7 @@ article div{padding:8px 10px}article p{margin:6px 0}a{color:var(--turf)}small{op
 <nav id="top"></nav>
 <div id="panel"></div>
 <p id="note" role="status"></p>
+<div id="tabs" role="tablist"></div>
 <main id="main"></main>
 <p><small>Videos come from YouTube (<a href="https://www.youtube.com/t/terms">Terms</a>, <a href="https://policies.google.com/privacy">Google privacy</a>). Your choices stay in this browser.</small></p>
 <div id="toast"></div>
@@ -35,7 +39,7 @@ article div{padding:8px 10px}article p{margin:6px 0}a{color:var(--turf)}small{op
 const $ = id => document.getElementById(id);
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('sl.' + k)) ?? d; } catch { return d; } };
-const state = { sports: load('sports', null), hours: load('hours', 24), favs: load('favs', ''), hidden: load('hidden', {}), saved: load('saved', []) };
+const state = { sports: load('sports', null), hours: load('hours', 24), favs: load('favs', ''), tab: load('tab', ''), hidden: load('hidden', {}), saved: load('saved', []) };
 const save = k => { try { localStorage.setItem('sl.' + k, JSON.stringify(state[k])); } catch {} };
 let data, panel = state.sports ? '' : 'sports', timer;
 
@@ -64,23 +68,30 @@ function watch(item) {
   toast('Marked as watched.', () => { ids.forEach(id => delete state.hidden[id]); if (wasSaved) state.saved.push(wasSaved); save('hidden'); save('saved'); render(); });
 }
 
+// Short "Hornets at Raptors" from a long title; the full title if no matchup is found.
+function headline(title) {
+  const part = title.split('|').find(p => /\s(vs\.?|at|@)\s/i.test(p));
+  if (!part) return title;
+  const short = part.replace(/^\s*[^:]*(extended|highlights|recap)[^:]*:/i, '')
+    .replace(/\b(full|extended|condensed)?\s*(game)?\s*(highlights|recap)\b.*$/i, '').trim();
+  const caps = short.replace(/ (at|vs\.?) /i, ' ');
+  return caps === caps.toUpperCase() ? short.toLowerCase().replace(/(^|\s)([a-z0-9])/g, (m, a, b) => a + b.toUpperCase()).replace(/ (At|Vs\.?) /, m => m.toLowerCase()) : short;
+}
+
 function card(item) {
   const url = l => 'https://www.youtube.com/watch?v=' + l.id;
   const link = (l, ...kids) => el('a', { href: url(l), target: '_blank', rel: 'noopener', onclick: () => watch(item), onauxclick: e => e.button === 1 && watch(item) }, ...kids);
   const hits = matches(item), isSaved = state.saved.some(s => s.id === item.id);
   const age = Math.max(1, Math.round((Date.now() - Date.parse(item.published)) / 36e5));
   return el('article', { className: hits.length ? 'fav' : '' },
+    el('h3', { title: item.title }, link(item.links[0], headline(item.title))),
     link(item.links[0], el('img', { src: item.thumb, alt: '', loading: 'lazy' })),
     el('div', {},
-      el('p', {}, link(item.links[0], item.title)),
       el('p', {}, el('small', { textContent: `${age}h ago` + hits.filter(f => f.type === 'player').map(f => ', ★ ' + f.name).join('') })),
       el('p', {}, ...item.links.flatMap(l => [link(l, l.channel), ' '])),
       el('button', { textContent: 'Copy link', onclick: () => navigator.clipboard.writeText(url(item.links[0])).then(() => toast('Link copied.'), () => prompt('Copy this link', url(item.links[0]))) }), ' ',
       el('button', { textContent: isSaved ? 'Remove' : 'Save for later', onclick: () => { state.saved = isSaved ? state.saved.filter(s => s.id !== item.id) : [...state.saved, item]; save('saved'); render(); } })));
 }
-
-const section = (title, list, empty) => el('section', { id: title === 'Saved' ? 'saved' : '' }, el('h2', { textContent: title }),
-  list.length ? el('div', { className: 'grid' }, ...list.map(card)) : el('p', { textContent: empty }));
 
 function drawPanel() {
   const done = el('button', { textContent: 'Done', onclick: () => { panel = ''; drawPanel(); render(); } });
@@ -104,8 +115,7 @@ function render() {
   const hrs = h => el('button', { textContent: h + 'h', ariaPressed: String(state.hours === h), onclick: () => { state.hours = h; save('hours'); render(); } });
   const updated = new Date(data.updated);
   $('top').replaceChildren(el('button', { textContent: 'Sports', onclick: open('sports') }), hrs(24), hrs(48),
-    el('button', { textContent: 'Favorites', onclick: open('favs') }),
-    el('button', { textContent: `Saved (${state.saved.length})`, onclick: () => $('saved')?.scrollIntoView() }),
+    el('button', { textContent: 'Edit favorites', onclick: open('favs') }),
     el('small', { textContent: 'Last updated ' + updated.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) }));
   $('note').textContent = Date.now() - updated > 3 * 36e5 ? 'This list is out of date. Check the Actions tab in the repo.' : '';
 
@@ -113,15 +123,14 @@ function render() {
   const eligible = data.items.filter(i => chosen.includes(i.sport) && Date.parse(i.published) >= since &&
     (i.kind === 'game' || matches(i).some(f => f.type === 'player')));
   const fresh = eligible.filter(i => !i.links.some(l => state.hidden[l.id]) && !state.saved.some(s => s.id === i.id || s.links.some(a => i.links.some(b => a.id === b.id))));
-  const favs = fresh.filter(i => matches(i).length);
-  const none = list => list.length ? 'You’re all caught up.' : 'No new games.';
-  $('main').replaceChildren(
-    ...(favs.length ? [section('Favorites', favs)] : []),
-    ...chosen.filter(k => data.sports[k]).map(k => {
-      const list = fresh.filter(i => i.sport === k && !favs.includes(i));
-      return section(data.sports[k].label, list, favs.some(i => i.sport === k) ? 'See Favorites above.' : none(eligible.filter(i => i.sport === k)));
-    }),
-    ...(state.saved.length ? [section('Saved', state.saved)] : []));
+  const tabs = [
+    ...(favorites().length ? [{ key: 'fav', label: 'Favorites', list: fresh.filter(i => matches(i).length), all: eligible.filter(i => matches(i).length) }] : []),
+    ...chosen.filter(k => data.sports[k]).map(k => ({ key: k, label: data.sports[k].label, list: fresh.filter(i => i.sport === k), all: eligible.filter(i => i.sport === k) })),
+    { key: 'saved', label: 'Saved', list: state.saved, all: [] }];
+  const tab = tabs.find(t => t.key === state.tab) ?? tabs[0];
+  $('tabs').replaceChildren(...tabs.map(t => el('button', { role: 'tab', ariaSelected: String(t === tab), textContent: `${t.label} (${t.list.length})`, onclick: () => { state.tab = t.key; save('tab'); render(); } })));
+  const empty = tab.key === 'saved' ? 'Nothing saved yet.' : tab.all.length ? 'You’re all caught up.' : 'No new games.';
+  $('main').replaceChildren(tab.list.length ? el('div', { className: 'grid' }, ...tab.list.map(card)) : el('p', { textContent: empty }));
 }
 
 async function start() {
