@@ -1,15 +1,32 @@
 # Sports Links
-Highlight links from the last 24 or 48 hours: NBA, NFL, college football, women's college basketball.
 
-## Setup
-1. Add the repository secret `YOUTUBE_API_KEY`.
-2. Settings > Pages > Source: **GitHub Actions**.
-3. Upload these files, including `.github/workflows/update.yml`.
-4. Actions > Update Sports Links > Run workflow (if it did not start by itself).
+**Recent sports highlights on one page, so you don’t have to search for each game.**
 
-## Changing things
-Channels, sport matching words and blocked words are in `config.json`. Channel order sets which link comes first.
+### [Open Sports Links](https://kchorst.github.io/SportsLinks/)
 
-## Notes
-- The run log lists every card and any channel that failed.
-- GitHub can pause the hourly schedule after 60 days without repo activity. Re-enable it in the Actions tab.
+Covers NBA, NFL, college football and women’s college basketball, using videos on YouTube. Works on phone and computer. No account needed.
+
+## Getting started
+1. Tick the sports you want, then tap **Done**. Tap **Sports** to change them later.
+2. Choose **24h** or **48h** to set how far back to look.
+3. Tap a video to watch it on YouTube.
+
+## What you can do
+- **Watched games disappear.** Tap **Undo** right away to bring one back.
+- **Save for later** keeps a video in the Saved list at the bottom, even after 48 hours.
+- **Copy link** copies the YouTube address to share or use elsewhere.
+- **Favorites** puts your teams and players at the top.
+
+## Adding favorites
+Tap **Favorites** and enter one per line, as type, name, team, sport:
+
+    player,Stephen Curry,Warriors,NBA
+    team,Pelicans,Pelicans,NBA
+
+A player is starred when the video’s title or description names them. That doesn’t always mean they played. Highlight reels of your favorite players also appear.
+
+## Good to know
+- The list refreshes about every hour, sometimes later.
+- A game may be missing if the channels followed haven’t posted it.
+- Titles and thumbnails can reveal results.
+- Your sports, favorites and saved videos stay in this browser. They don’t carry over to other devices.
