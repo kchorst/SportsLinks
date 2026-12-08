@@ -1,0 +1,16 @@
+{
+  "sports": {
+    "nba":  {"label": "NBA", "group": "Pro", "months": [10,11,12,1,2,3,4,5,6], "match": "\\bNBA\\b"},
+    "nfl":  {"label": "NFL", "group": "Pro", "months": [9,10,11,12,1,2], "match": "\\bNFL\\b"},
+    "wcbb": {"label": "Women's college basketball", "group": "College", "months": [11,12,1,2,3,4], "match": "women'?s (college )?(basketball|hoops)|\\bNCAAW\\b|\\bWBB\\b"},
+    "cfb":  {"label": "College football", "group": "College", "months": [8,9,10,11,12,1], "match": "college ?football|\\bCFB\\b|\\bNCAAF\\b"}
+  },
+  "channels": [
+    {"handle": "NBA", "sport": "nba"},
+    {"handle": "NFL", "sport": "nfl"},
+    {"handle": "NBCSports"},
+    {"handle": "NBCSportsBayArea"},
+    {"handle": "collegebasketballusa"}
+  ],
+  "block": "\\bWNBA\\b|G League|preview|press conference|reaction|mic'?d up|#shorts|2K\\d\\d|simulation"
+}
