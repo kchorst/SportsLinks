@@ -13,12 +13,13 @@ Covers NBA, NFL, college football and women’s college basketball, using videos
 
 ## What you can do
 - **Watched games disappear.** Tap **Undo** right away to bring one back.
-- **Save for later** keeps a video in the Saved list at the bottom, even after 48 hours.
+- **Save for later** keeps a video in the **Saved** tab, even after 48 hours.
 - **Copy link** copies the YouTube address to share or use elsewhere.
-- **Favorites** puts your teams and players at the top.
+- **Tabs** show one sport at a time, with a count of videos waiting.
+- **Favorites** gathers your teams and players in their own tab, outlined in gold.
 
 ## Adding favorites
-Tap **Favorites** and enter one per line, as type, name, team, sport:
+Tap **Edit favorites** and enter one per line, as type, name, team, sport:
 
     player,Stephen Curry,Warriors,NBA
     team,Pelicans,Pelicans,NBA
