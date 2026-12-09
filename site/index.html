@@ -7,32 +7,45 @@
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f9;--fg:#161b26;--card:#fff;--line:#cfd6e4;--accent:#4a629a;--on-accent:#fff;--band:#4a629a;--fav:#e8a100}
 @media(prefers-color-scheme:dark){:root{--bg:#11151f;--fg:#e8ecf4;--card:#1a2030;--line:#2f3850;--accent:#8fa6dd;--on-accent:#11151f;--band:#34466f}}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 .band{background:var(--band);color:#fff}
+.band .wrap{padding-top:8px;padding-bottom:10px}
 .band a{color:#fff;text-decoration:none}.band a:hover{text-decoration:underline}
-.crumbs{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px;font-size:.95rem}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem}
 .crumbs span{opacity:.7}
-.band h1{margin:0;padding:28px 0 4px;font-size:2.4rem;font-weight:300;line-height:1.1}
-.band p{margin:0;padding:0 0 28px;font-size:1.1rem;font-weight:300;opacity:.9}
-main.wrap,.wrap.page{padding-top:0}
-#top{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;align-items:center}
+.band h1{margin:2px 0 0;font-size:1.7rem;font-weight:300;line-height:1.2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.band h1 small{font-size:.95rem;opacity:.85}
+@media(max-width:600px){.band h1 small{display:none}}
+#top{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+#top .settings{margin-left:auto}
 #tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;border-bottom:3px solid var(--accent);margin:12px 0}
-#tabs button{font-size:1.1rem;font-weight:600;border-radius:8px 8px 0 0;border-bottom:0;padding:8px 14px}
+#tabs button{font-size:1.05rem;font-weight:600;border-radius:8px 8px 0 0;border-bottom:0;padding:8px 14px}
 #tabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-#tabs button.add{border-style:dashed;font-weight:400}
 #tabs button.right{margin-left:auto}
-button,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-button{cursor:pointer}button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
-.panel label{display:block}.off{opacity:.5}textarea{width:100%;box-sizing:border-box;min-height:110px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.band h1{font-size:2rem}}
+button,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:12px}
+.panel h2{font-size:1rem;margin:12px 0 4px}.panel h2:first-child{margin-top:0}
+.panel strong{display:block;margin-top:6px;font-size:.9rem;opacity:.8}
+.panel label{display:flex;align-items:center;gap:10px;padding:8px 0}
+.panel input[type=checkbox]{width:20px;height:20px;margin:0}
+.off{opacity:.55}
+textarea{width:100%;box-sizing:border-box;min-height:110px}
+.empty{margin:24px 0;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 article.fav{border:3px solid var(--fav)}
 article img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-article div{padding:6px 8px}article p{margin:4px 0;font-size:.85rem}article h3{margin:0;padding:6px 8px;font-size:1.1rem;line-height:1.2}article button{font-size:.8rem;padding:2px 6px}
-a{color:var(--accent)}small{opacity:.8}
+article div{padding:6px 8px 8px}article p{margin:4px 0;font-size:.85rem}
+article h3{margin:0;padding:6px 8px;font-size:1.05rem;line-height:1.2}
+article .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+article button{font-size:.85rem;padding:8px 10px;min-height:36px}
+a{color:var(--accent)}small{opacity:.85}
 footer{padding-bottom:24px}
 #toast{position:fixed;bottom:16px;left:16px}
 </style>
@@ -43,17 +56,16 @@ footer{padding-bottom:24px}
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="https://kchorst.com/">kchorst.com</a><span aria-hidden="true">›</span>
       <a href="https://kchorst.github.io/">kchorst.github.io</a><span aria-hidden="true">›</span>
-      <a href="https://github.com/kchorst/SportsLinks" target="_blank" rel="noopener">Source code</a>
+      <a href="https://github.com/kchorst/SportsLinks" target="_blank" rel="noopener">Source code ↗</a>
     </nav>
-    <h1>Sports Links</h1>
-    <p>Recent sports highlights on one page</p>
+    <h1>Sports Links <small>Recent sports highlights on one page</small></h1>
   </div>
 </header>
 <div class="wrap">
   <div id="top"></div>
+  <div id="panel"></div>
   <p id="note" role="status"></p>
   <div id="tabs" role="tablist"></div>
-  <div id="panel"></div>
   <main id="main"></main>
   <footer><p><small><span id="updated"></span>Videos come from YouTube (<a href="https://www.youtube.com/t/terms">Terms</a>, <a href="https://policies.google.com/privacy">Google privacy</a>). Your choices stay in this browser.</small></p></footer>
 </div>
@@ -64,12 +76,12 @@ function el(tag, props = {}, ...kids) { const n = Object.assign(document.createE
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('sl.' + k)) ?? d; } catch { return d; } };
 const state = { sports: load('sports', null), hours: load('hours', 24), favs: load('favs', ''), tab: load('tab', ''), hidden: load('hidden', {}), saved: load('saved', []) };
 const save = k => { try { localStorage.setItem('sl.' + k, JSON.stringify(state[k])); } catch {} };
-let data, panel = state.sports ? '' : 'sports', timer;
+let data, panel = state.sports ? '' : 'settings', timer;
 
 const favorites = () => state.favs.split('\n').map(l => l.split(',').map(s => s.trim()))
   .filter(f => f[1] && /^(player|team)$/i.test(f[0])).map(([type, name, team, sport]) => ({ type: type.toLowerCase(), name, sport }));
 const has = (text, name) => new RegExp('(^|\\W)' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|\\W)', 'i').test(text);
-const sportOk = (f, i) => !f.sport || [i.sport, data.sports[i.sport].label].some(s => s.toLowerCase() === f.sport.toLowerCase());
+const sportOk = (f, i) => !f.sport || [i.sport, data.sports[i.sport].label, data.sports[i.sport].short].some(s => s && s.toLowerCase() === f.sport.toLowerCase());
 // A team matches the title (full name or nickname); a player matches title or description.
 const matches = i => favorites().filter(f => sportOk(f, i) && (f.type === 'team'
   ? has(i.title, f.name) || (/^(nba|nfl)$/.test(i.sport) && has(i.title, f.name.split(' ').pop()))
@@ -106,38 +118,41 @@ function card(item) {
   const link = (l, ...kids) => el('a', { href: url(l), target: '_blank', rel: 'noopener', onclick: () => watch(item), onauxclick: e => e.button === 1 && watch(item) }, ...kids);
   const hits = matches(item), isSaved = state.saved.some(s => s.id === item.id);
   const age = Math.max(1, Math.round((Date.now() - Date.parse(item.published)) / 36e5));
+  const stars = hits.filter(f => f.type === 'player').map(f => ', ★ ' + f.name).join('');
   return el('article', { className: hits.length ? 'fav' : '' },
     el('h3', { title: item.title }, link(item.links[0], headline(item.title))),
     link(item.links[0], el('img', { src: item.thumb, alt: '', loading: 'lazy' })),
     el('div', {},
-      el('p', {}, el('small', { textContent: `${age}h ago` + hits.filter(f => f.type === 'player').map(f => ', ★ ' + f.name).join('') })),
-      el('p', {}, ...item.links.flatMap(l => [link(l, l.channel), ' '])),
-      el('button', { textContent: 'Copy link', onclick: () => navigator.clipboard.writeText(url(item.links[0])).then(() => toast('Link copied.'), () => prompt('Copy this link', url(item.links[0]))) }), ' ',
-      el('button', { textContent: isSaved ? 'Remove' : 'Save for later', onclick: () => { state.saved = isSaved ? state.saved.filter(s => s.id !== item.id) : [...state.saved, item]; save('saved'); render(); } })));
+      el('p', {}, ...item.links.flatMap((l, n) => [n ? ', ' : '', link(l, l.channel)]), el('small', { textContent: ` · ${age}h ago${stars}` })),
+      el('div', { className: 'actions' },
+        el('button', { textContent: 'Copy link', onclick: () => navigator.clipboard.writeText(url(item.links[0])).then(() => toast('Link copied.'), () => prompt('Copy this link', url(item.links[0]))) }),
+        el('button', { textContent: isSaved ? 'Remove' : 'Save for later', onclick: () => { state.saved = isSaved ? state.saved.filter(s => s.id !== item.id) : [...state.saved, item]; save('saved'); render(); } }))));
 }
 
 function drawPanel() {
+  if (panel !== 'settings') { $('panel').replaceChildren(); return; }
+  state.sports ??= [];
+  const month = new Date().getMonth() + 1;
+  const sports = ['Pro', 'College'].flatMap(g => [el('strong', { textContent: g }), ...Object.entries(data.sports).filter(([, s]) => s.group === g).map(([k, s]) => {
+    const on = s.months.includes(month);
+    const box = el('input', { type: 'checkbox', checked: state.sports.includes(k), onchange: () => { state.sports = box.checked ? [...state.sports, k] : state.sports.filter(x => x !== k); save('sports'); render(); } });
+    const abbr = s.short && s.short !== s.label ? ` (${s.short})` : '';
+    return el('label', { className: on ? '' : 'off' }, box, `${s.label}${abbr}${on ? '' : ' – off-season'}`);
+  })]);
+  const favs = el('textarea', { value: state.favs, placeholder: 'type,name,team,sport\nplayer,Stephen Curry,Warriors,NBA\nteam,Pelicans,Pelicans,NBA', oninput: () => { state.favs = favs.value; save('favs'); render(); } });
   const done = el('button', { textContent: 'Done', onclick: () => { panel = ''; drawPanel(); render(); } });
-  if (panel === 'sports') {
-    state.sports ??= [];
-    const month = new Date().getMonth() + 1;
-    const groups = ['Pro', 'College'].flatMap(g => [el('strong', { textContent: g }), ...Object.entries(data.sports).filter(([, s]) => s.group === g).map(([k, s]) => {
-      const on = s.months.includes(month);
-      const box = el('input', { type: 'checkbox', checked: state.sports.includes(k), onchange: () => { state.sports = box.checked ? [...state.sports, k] : state.sports.filter(x => x !== k); save('sports'); render(); } });
-      return el('label', { className: on ? '' : 'off' }, box, ` ${s.label}${on ? '' : ' (off-season)'}`);
-    })]);
-    $('panel').replaceChildren(el('div', { className: 'panel' }, el('p', { textContent: 'Choose your sports' }), ...groups, done));
-  } else if (panel === 'favs') {
-    const box = el('textarea', { value: state.favs, placeholder: 'type,name,team,sport\nplayer,Stephen Curry,Warriors,NBA\nteam,Pelicans,Pelicans,NBA', oninput: () => { state.favs = box.value; save('favs'); render(); } });
-    $('panel').replaceChildren(el('div', { className: 'panel' }, el('p', { textContent: 'Paste favorites, one per line' }), box, done));
-  } else $('panel').replaceChildren();
+  $('panel').replaceChildren(el('div', { className: 'panel' },
+    el('h2', { textContent: 'Sports' }), ...sports,
+    el('h2', { textContent: 'Favorites' }),
+    el('small', { textContent: 'One per line: type, name, team, sport. Games with your favorites get a gold outline and their own tab.' }),
+    favs, el('p', {}, done)));
 }
 
 function render() {
-  const open = p => () => { panel = panel === p ? '' : p; drawPanel(); };
   const hrs = h => el('button', { textContent: h + 'h', ariaPressed: String(state.hours === h), onclick: () => { state.hours = h; save('hours'); render(); } });
   const updated = new Date(data.updated);
-  $('top').replaceChildren(hrs(24), hrs(48));
+  $('top').replaceChildren(el('small', { textContent: 'Show last' }), hrs(24), hrs(48),
+    el('button', { className: 'settings', textContent: '⚙ Settings', ariaExpanded: String(panel === 'settings'), onclick: () => { panel = panel ? '' : 'settings'; drawPanel(); render(); } }));
   $('updated').textContent = 'Last updated ' + updated.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. ';
   $('note').textContent = Date.now() - updated > 3 * 36e5 ? 'This list is out of date. Check the Actions tab in the repo.' : '';
 
@@ -145,24 +160,29 @@ function render() {
   const eligible = data.items.filter(i => chosen.includes(i.sport) && Date.parse(i.published) >= since &&
     (i.kind === 'game' || matches(i).some(f => f.type === 'player')));
   const fresh = eligible.filter(i => !i.links.some(l => state.hidden[l.id]) && !state.saved.some(s => s.id === i.id || s.links.some(a => i.links.some(b => a.id === b.id))));
-  const sportTabs = chosen.filter(k => data.sports[k]).map(k => ({ key: k, label: data.sports[k].label, list: fresh.filter(i => i.sport === k), all: eligible.filter(i => i.sport === k) }));
+  const sportTabs = chosen.filter(k => data.sports[k]).map(k => ({ key: k, label: data.sports[k].short ?? data.sports[k].label, full: data.sports[k].label, list: fresh.filter(i => i.sport === k) }));
+  // Tabs with nothing in them are left off.
   const tabs = [...sportTabs,
-    { key: 'fav', label: 'Favorites', list: fresh.filter(i => matches(i).length), all: eligible.filter(i => matches(i).length) },
-    { key: 'saved', label: 'Saved', list: state.saved, all: [] }];
+    { key: 'fav', label: 'Favorites', full: 'Favorites', list: fresh.filter(i => matches(i).length) },
+    { key: 'saved', label: 'Saved', full: 'Saved', list: state.saved }].filter(t => t.list.length);
   const tab = tabs.find(t => t.key === state.tab) ?? tabs[0];
+  const firstRight = tabs.findIndex(t => t.key === 'fav' || t.key === 'saved');
 
-  const buttons = tabs.map(t => el('button', {
-    role: 'tab', ariaSelected: String(t === tab), textContent: `${t.label} (${t.list.length})`,
-    className: t.key === 'fav' ? 'right' : '',
-    onclick: () => { state.tab = t.key; save('tab'); if (panel === 'favs') { panel = ''; drawPanel(); } render(); } }));
-  buttons.splice(sportTabs.length, 0, el('button', { className: 'add', textContent: '+ Sports', onclick: open('sports') }));
-  $('tabs').replaceChildren(...buttons);
+  $('tabs').hidden = !tab;
+  $('tabs').replaceChildren(...tabs.map((t, n) => el('button', {
+    role: 'tab', ariaSelected: String(t === tab), textContent: `${t.label} (${t.list.length})`, title: t.full, ariaLabel: `${t.full}, ${t.list.length}`,
+    className: n === firstRight ? 'right' : '',
+    onclick: () => { state.tab = t.key; save('tab'); render(); } })));
 
-  const noFavs = tab.key === 'fav' && !favorites().length;
-  const empty = tab.key === 'saved' ? 'Nothing saved yet.' : noFavs ? 'No favorites yet. Tap Edit favorites to add teams and players.' : tab.all.length ? 'You’re all caught up.' : 'No new games.';
-  const edit = tab.key === 'fav' ? el('p', {}, el('button', { textContent: 'Edit favorites', onclick: open('favs') })) : null;
-  $('main').replaceChildren(...[edit, tab.list.length ? el('div', { className: 'grid' }, ...tab.list.map(card)) : el('p', { textContent: empty })].filter(Boolean));
+  if (!tab) {
+    const msg = !chosen.length ? 'Choose your sports in Settings.'
+      : eligible.length ? 'You’re all caught up.'
+      : `No new games in the last ${state.hours} hours.` + (state.hours === 24 ? ' Try 48h.' : '');
+    $('main').replaceChildren(el('p', { className: 'empty', textContent: msg }));
+  } else $('main').replaceChildren(el('div', { className: 'grid' }, ...tab.list.map(card)));
 }
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel) { panel = ''; drawPanel(); render(); } });
 
 async function start() {
   try {
