@@ -7,7 +7,7 @@
 Covers NBA, NFL, college football and women’s college basketball, using videos on YouTube. Works on phone and computer. No account needed.
 
 ## Getting started
-1. Tick the sports you want, then tap **Done**. Tap **+ Sports** at the end of the sport tabs to change them later.
+1. Tick the sports you want, then tap **Done**. Tap **⚙ Settings** to change them later.
 2. Choose **24h** or **48h** to set how far back to look.
 3. Tap a video to watch it on YouTube.
 
@@ -15,11 +15,11 @@ Covers NBA, NFL, college football and women’s college basketball, using videos
 - **Watched games disappear.** Tap **Undo** right away to bring one back.
 - **Save for later** keeps a video in the **Saved** tab, even after 48 hours.
 - **Copy link** copies the YouTube address to share or use elsewhere.
-- **Tabs** show one sport at a time, with a count of videos waiting. **Favorites** and **Saved** sit on the right.
+- **Tabs** show one sport at a time (NBA, NFL, WCBB for women’s college basketball, CFB for college football), with a count of videos waiting. A tab with no videos is left off. **Favorites** and **Saved** sit on the right when they have something in them.
 - **Favorites** gathers your teams and players in their own tab, outlined in gold.
 
 ## Adding favorites
-Open the **Favorites** tab, tap **Edit favorites** and enter one per line, as type, name, team, sport:
+Tap **⚙ Settings**, then enter favorites under **Favorites**, one per line, as type, name, team, sport:
 
     player,Stephen Curry,Warriors,NBA
     team,Pelicans,Pelicans,NBA
