@@ -33,8 +33,13 @@ async function uploads(ch) {
 
 function sportOf(v) {
   if (v.ch.sport) return v.ch.sport;
-  const found = text => Object.entries(cfg.sports).find(([, s]) => new RegExp(s.match, 'i').test(text))?.[0];
-  return found(v.title) ?? found(v.desc);
+  // Men's college basketball is not covered; keep it out of every tab.
+  if (new RegExp(cfg.ignore, 'i').test(v.title)) return undefined;
+  // The title decides. The description counts only for sports marked "fromDesc",
+  // because channel descriptions often mention the NBA or NFL as boilerplate.
+  const found = (text, descOnly) => Object.entries(cfg.sports)
+    .find(([, s]) => (!descOnly || s.fromDesc) && new RegExp(s.match, 'i').test(text))?.[0];
+  return found(v.title) ?? found(v.desc, true);
 }
 
 // "#5 Texas vs. Ohio State | EXTENDED HIGHLIGHTS" -> ["texas", "ohio state"]
