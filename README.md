@@ -7,7 +7,7 @@
 Covers NBA, NFL, college football and women’s college basketball, using videos on YouTube. Works on phone and computer. No account needed.
 
 ## Getting started
-1. Tick the sports you want, then tap **Done**. Tap **Sports** to change them later.
+1. Tick the sports you want, then tap **Done**. Tap **+ Sports** at the end of the sport tabs to change them later.
 2. Choose **24h** or **48h** to set how far back to look.
 3. Tap a video to watch it on YouTube.
 
@@ -15,11 +15,11 @@ Covers NBA, NFL, college football and women’s college basketball, using videos
 - **Watched games disappear.** Tap **Undo** right away to bring one back.
 - **Save for later** keeps a video in the **Saved** tab, even after 48 hours.
 - **Copy link** copies the YouTube address to share or use elsewhere.
-- **Tabs** show one sport at a time, with a count of videos waiting.
+- **Tabs** show one sport at a time, with a count of videos waiting. **Favorites** and **Saved** sit on the right.
 - **Favorites** gathers your teams and players in their own tab, outlined in gold.
 
 ## Adding favorites
-Tap **Edit favorites** and enter one per line, as type, name, team, sport:
+Open the **Favorites** tab, tap **Edit favorites** and enter one per line, as type, name, team, sport:
 
     player,Stephen Curry,Warriors,NBA
     team,Pelicans,Pelicans,NBA
@@ -27,7 +27,10 @@ Tap **Edit favorites** and enter one per line, as type, name, team, sport:
 A player is starred when the video’s title or description names them. That doesn’t always mean they played. Highlight reels of your favorite players also appear.
 
 ## Good to know
-- The list refreshes about every hour, sometimes later.
+- The list refreshes about every hour, sometimes later. “Last updated” is at the bottom of the page.
 - A game may be missing if the channels followed haven’t posted it.
 - Titles and thumbnails can reveal results.
 - Your sports, favorites and saved videos stay in this browser. They don’t carry over to other devices.
+
+## License
+[PolyForm Noncommercial 1.0.0](LICENSE). Free for personal and other noncommercial use.
