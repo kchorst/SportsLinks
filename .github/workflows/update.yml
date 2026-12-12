@@ -1,0 +1,81 @@
+name: Update Sports Links
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'   # every 30 minutes
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy2.outputs.page_url || steps.deploy1.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node build.mjs
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      # GitHub's deploy step sometimes fails with "No artifacts named github-pages were found".
+      # Wait and try once more before giving up.
+      - id: deploy1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 90
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
+  # Opens one issue when a run fails (GitHub emails you), closes it when a run works again.
+  report:
+    needs: update
+    if: always() && (needs.update.result == 'failure' || needs.update.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - if: needs.update.result == 'failure'
+        run: |
+          gh label create update-failed --color B42318 --description "The hourly update failed" --force
+          open=$(gh issue list --label update-failed --state open --json number --jq length)
+          if [ "$open" = "0" ]; then
+            gh issue create --label update-failed --title "Sports Links update failed" \
+              --body "The update failed: $RUN_URL. The site keeps showing the last good list. Another run starts within 30 minutes. This issue closes itself when a run works."
+          fi
+      - if: needs.update.result == 'success'
+        run: |
+          for n in $(gh issue list --label update-failed --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Recovered: $RUN_URL"
+          done
+
+  # GitHub pauses scheduled runs after 60 days without repo activity.
+  # Re-enabling this workflow on each scheduled run resets that clock.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"

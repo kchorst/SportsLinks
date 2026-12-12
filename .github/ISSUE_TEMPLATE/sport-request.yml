@@ -1,0 +1,24 @@
+name: Sport request
+description: Ask for a sport to be added to Sports Links
+title: "Sport request: "
+labels: ["sport-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests are for sports with a YouTube channel that posts game highlights.
+        A check runs automatically. If the channel is real and active, it is reviewed by the owner.
+  - type: input
+    id: sport
+    attributes:
+      label: Sport
+      description: The sport in plain words, 3 to 30 letters (for example Cricket).
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: Channel
+      description: The channel's @handle or YouTube channel link.
+    validations:
+      required: true
