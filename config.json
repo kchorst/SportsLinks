@@ -1,17 +1,41 @@
 {
+  "require": "highlights|recap|best plays|\\bpoints\\b",
   "sports": {
-    "nba":  {"label": "NBA", "short": "NBA", "group": "Pro", "months": [10,11,12,1,2,3,4,5,6], "match": "\\bNBA\\b"},
-    "nfl":  {"label": "NFL", "short": "NFL", "group": "Pro", "months": [9,10,11,12,1,2], "match": "\\bNFL\\b"},
-    "wcbb": {"label": "Women's college basketball", "short": "WCBB", "group": "College", "months": [11,12,1,2,3,4], "fromDesc": true, "match": "women'?s (college )?(basketball|hoops)|\\bNCAAW\\b|\\bWBB\\b"},
-    "cfb":  {"label": "College football", "short": "CFB", "group": "College", "months": [8,9,10,11,12,1], "fromDesc": true, "match": "college ?football|\\bCFB\\b|\\bNCAAF\\b"}
+    "ncaaw":    {"label": "Women's college basketball", "short": "NCAAW", "months": [11,12,1,2,3,4], "fromDesc": true,
+                 "match": "women'?s (college |ncaa )?(basketball|hoops)|\\bNCAAW\\b|\\bWBB\\b"},
+    "ncaam":    {"label": "Men's college basketball", "short": "NCAAM", "months": [11,12,1,2,3,4], "fromDesc": true,
+                 "match": "\\bmen'?s (college |ncaa )?(basketball|hoops)\\b|\\bNCAAM\\b|\\bNCAA men|college (basketball|hoops)|\\bMBB\\b"},
+    "ncaaf":    {"label": "College football", "short": "NCAAF", "months": [8,9,10,11,12,1], "fromDesc": true,
+                 "match": "college ?football|\\bCFB\\b|\\bNCAAF\\b"},
+    "nba":      {"label": "National Basketball Association", "short": "NBA", "months": [10,11,12,1,2,3,4,5,6],
+                 "match": "\\bNBA\\b"},
+    "nfl":      {"label": "National Football League", "short": "NFL", "months": [9,10,11,12,1,2],
+                 "match": "\\bNFL\\b"},
+    "mlb":      {"label": "Major League Baseball", "short": "MLB", "months": [3,4,5,6,7,8,9,10,11],
+                 "match": "\\bMLB\\b"},
+    "nhl":      {"label": "National Hockey League", "short": "NHL", "months": [10,11,12,1,2,3,4,5,6],
+                 "match": "\\bNHL\\b"},
+    "mls":      {"label": "Major League Soccer", "short": "MLS", "months": [2,3,4,5,6,7,8,9,10,11,12],
+                 "match": "\\bMLS\\b",
+                 "require": ["highlights"]},
+    "epl":      {"label": "English Premier League", "short": "EPL", "months": [8,9,10,11,12,1,2,3,4,5],
+                 "match": "premier league|\\bEPL\\b",
+                 "require": ["premier league|\\bEPL\\b", "highlights"], "needTeams": true},
+    "worldcup": {"label": "FIFA World Cup", "short": "World Cup", "months": [],
+                 "windows": [["2027-06-24", "2027-07-25"]],
+                 "match": "world cup",
+                 "require": ["world cup", "highlights"], "needTeams": true,
+                 "exclude": "\\bU-?\\d{2}\\b|under[- ]?\\d{2}|youth|futsal|beach|club world cup|qualif|\\bfull match\\b"}
   },
   "channels": [
     {"handle": "NBA", "sport": "nba"},
     {"handle": "NFL", "sport": "nfl"},
+    {"handle": "MLB", "sport": "mlb"},
+    {"handle": "sportsnet", "only": ["nhl"]},
+    {"handle": "mls", "sport": "mls"},
+    {"handle": "fifa", "sport": "worldcup"},
     {"handle": "NBCSports"},
-    {"handle": "NBCSportsBayArea"},
-    {"handle": "collegebasketballusa"}
+    {"handle": "collegebasketballusa", "only": ["ncaam", "ncaaw"], "default": "ncaam"}
   ],
-  "ignore": "\\bmen'?s (college |ncaa )?(basketball|hoops)\\b|\\bNCAAM\\b|\\bNCAA men",
   "block": "\\bWNBA\\b|G League|preview|press conference|reaction|mic'?d up|#shorts|2K\\d\\d|simulation"
 }
