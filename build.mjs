@@ -124,7 +124,7 @@ async function main() {
   const videos = active.flatMap(ch => (cache[keyOf(ch)] ?? []).map(v => ({ ...v, ch })));
   const items = build(videos);
   const sports = Object.fromEntries(Object.entries(cfg.sports).map(([k, s]) =>
-    [k, { label: s.label, short: s.short, months: s.months, windows: s.windows }]));
+    [k, { label: s.label, short: s.short, order: s.order, months: s.months, windows: s.windows }]));
   const updated = new Date().toISOString();
   await writeFile('site/data.json', JSON.stringify({ updated, sports, failed, items }));
   await writeFile('site/cache.json', JSON.stringify({ updated, channels: cache }));

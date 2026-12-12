@@ -34,6 +34,9 @@ async function api(path, params) {
   return j;
 }
 
+gh('label', 'create', 'sport-request', '--color', '1D76DB', '--description', 'Request to add a sport', '--force');
+gh('issue', 'edit', N, '--add-label', 'sport-request');
+
 const sport = field('Sport').replace(/\s+/g, ' ');
 if (!SPORT_RE.test(sport)) reject('the sport must be 3 to 30 letters.');
 const parsed = parseChannel(field('Channel'));

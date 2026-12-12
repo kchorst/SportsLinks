@@ -14,6 +14,9 @@ Covers NBA, NFL, MLB, NHL, NCAAF (college football), NCAAM (men’s college bask
 ## What you can do
 - **Watched games disappear.** Tap **Undo** right away to bring one back.
 - **Save for later** keeps a video in the **Saved** tab, even after 48 hours.
+- **NEW** marks games posted since your last visit.
+- **Mark all watched** clears every game in the current tab at once. **Undo** brings them back.
+- **Install as an app:** on Android or desktop Chrome use the **Install as an app** link at the bottom. On iPhone or iPad tap Share, then Add to Home Screen.
 - **Copy link** copies the YouTube address. The button shows **Copied ✓** for a moment.
 - **Tabs** show one sport at a time, with a count of videos waiting. Hover or long-press a sport button for its full name. Sports out of season are dimmed. The World Cup appears only during a tournament. **Favorites** and **Saved** sit on the right when they have something in them.
 - **Favorites** gathers your teams and players in their own tab, outlined in gold.

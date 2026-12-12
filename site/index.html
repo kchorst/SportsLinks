@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a629a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sports Links">
 <title>Sports Links</title>
 <style>
-:root{color-scheme:light dark;--bg:#f3f5f9;--fg:#161b26;--card:#fff;--line:#cfd6e4;--accent:#4a629a;--on-accent:#fff;--band:#4a629a;--fav:#e8a100;--warn:#b45309;--bad:#b42318}
-@media(prefers-color-scheme:dark){:root{--bg:#11151f;--fg:#e8ecf4;--card:#1a2030;--line:#2f3850;--accent:#8fa6dd;--on-accent:#11151f;--band:#34466f;--warn:#f0b429;--bad:#ff8a80}}
+:root{color-scheme:light dark;--bg:#f3f5f9;--fg:#161b26;--card:#fff;--line:#cfd6e4;--accent:#4a629a;--on-accent:#fff;--btn:#e9edf5;--field:#fff;--fieldline:#7d8bab;--band:#4a629a;--fav:#e8a100;--warn:#b45309;--bad:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#11151f;--fg:#e8ecf4;--card:#1a2030;--line:#2f3850;--accent:#8fa6dd;--on-accent:#11151f;--btn:#262f47;--field:#0b0f17;--fieldline:#7587b3;--band:#34466f;--warn:#f0b429;--bad:#ff8a80}}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
@@ -29,9 +35,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-appl
 #tabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 #tabs button.right{margin-left:auto}
 #idle{margin:-4px 0 12px}
-button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button{font:inherit;color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
 button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input,select{font:inherit;color:inherit;background:var(--field);border:2px solid var(--fieldline);border-radius:6px;padding:7px 10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+input::placeholder{opacity:.6;font-style:italic}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+label.f{display:block;font-size:.8rem;font-weight:600;margin:8px 0 3px}
+.reqform,.fform{display:flex;flex-direction:column;margin-top:6px;max-width:440px}
+.reqform input,.fform input[type=text]{width:100%;box-sizing:border-box}
+.reqform button{align-self:flex-start;margin-top:10px}
+.fform .addrow{margin:8px 0 0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:12px}
 .panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .panelhead strong{font-size:1.05rem}
@@ -40,17 +54,22 @@ input,select{font:inherit;color:inherit;background:var(--card);border:1px solid 
 @media(max-width:700px){.cols{grid-template-columns:1fr}.cols>section+section{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}}
 .panel h2{font-size:.95rem;margin:0 0 6px}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}
-.chip{border-radius:999px;padding:8px 14px;min-height:40px}
-.chip.off{opacity:.55}
+.chip{border-radius:999px;padding:6px 10px;min-height:34px;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
+.chip.off,.chip.zero{opacity:.55}
+.count{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:.72rem;font-weight:700;line-height:1;padding:3px 7px;min-width:1.1em;text-align:center}
+.chip[aria-pressed=true] .count{background:var(--on-accent);color:var(--accent)}
 .fav-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 4px 2px 14px;min-height:40px}
 .fav-chip .x{border:0;background:none;font-size:1.3rem;line-height:1;padding:4px 10px;min-height:36px}
 .addrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.addrow input{flex:1 1 160px;min-width:0}
+.addrow input{flex:1 1 120px;min-width:0}
 .linkbtn{border:0;background:none;padding:2px 0;color:var(--accent);text-decoration:underline;font-size:.85rem}
 .err{color:var(--bad);font-size:.85rem;margin:4px 0 0}
 .pending{font-size:.85rem;margin:4px 0 0}
 .pending button{border:0;background:none;padding:0 6px;font-size:1.1rem;line-height:1}
 .empty{margin:24px 0;font-size:1.05rem}
+.new{background:var(--fav);color:#111;font-weight:700;font-size:.7rem;border-radius:4px;padding:1px 5px;margin-right:6px}
+#bulk{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+#bulk button{font-size:.85rem;padding:6px 12px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -84,8 +103,9 @@ footer{padding-bottom:24px}
   <div id="note" class="banner" role="status" hidden></div>
   <div id="tabs" role="tablist"></div>
   <p id="idle" hidden><small></small></p>
+  <div id="bulk" hidden></div>
   <main id="main"></main>
-  <footer><p><small><span id="updated"></span>Videos come from YouTube (<a href="https://www.youtube.com/t/terms">Terms</a>, <a href="https://policies.google.com/privacy">Google privacy</a>). Your choices stay in this browser.</small></p></footer>
+  <footer><p><small><span id="updated"></span>Videos come from YouTube (<a href="https://www.youtube.com/t/terms">Terms</a>, <a href="https://policies.google.com/privacy">Google privacy</a>). Your choices stay in this browser. <span id="install"></span></small></p></footer>
 </div>
 <div id="toast"></div>
 <script>
@@ -94,6 +114,13 @@ const $ = id => document.getElementById(id);
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem('sl.' + k)) ?? d; } catch { return d; } };
 const state = { sports: load('sports', null), hours: load('hours', 24), favs: load('favs', ''), tab: load('tab', ''), hidden: load('hidden', {}), saved: load('saved', []), requests: load('requests', []) };
+// "New" = posted since your previous visit. A visit ends after 30 idle minutes. First visit: nothing is new.
+const NOW = Date.now();
+let baseline = load('baseline', NOW);
+const lastActive = load('active', NOW);
+if (NOW - lastActive > 30 * 60e3) baseline = lastActive;
+const touch = () => { try { localStorage.setItem('sl.baseline', JSON.stringify(baseline)); localStorage.setItem('sl.active', JSON.stringify(Date.now())); } catch {} };
+touch();
 const save = k => { try { localStorage.setItem('sl.' + k, JSON.stringify(state[k])); } catch {} };
 let data, panel = state.sports ? '' : 'open', timer, reqOpen = false, reqSport = '';
 
@@ -112,6 +139,11 @@ const sportOk = (f, i) => !f.sport || [i.sport, data.sports[i.sport].label, data
 const matches = i => favorites().filter(f => sportOk(f, i) && (f.type === 'team'
   ? has(i.title, f.name) || (/^(nba|nfl|mlb|nhl)$/.test(i.sport) && has(i.title, f.name.split(' ').pop()))
   : has(i.title + ' ' + (i.kind === 'game' ? i.desc : ''), f.name)));
+
+// ---- what counts as a game to show ----
+const eligible = i => i.kind === 'game' || matches(i).some(f => f.type === 'player');
+const unseen = i => !i.links.some(l => state.hidden[l.id]) && !state.saved.some(s => s.id === i.id || s.links.some(a => i.links.some(b => a.id === b.id)));
+const countFor = k => data.items.filter(i => i.sport === k && Date.parse(i.published) >= Date.now() - state.hours * 36e5 && eligible(i) && unseen(i)).length;
 
 // ---- seasons ----
 const inWindow = s => (s.windows ?? []).some(([a, b]) => Date.now() >= Date.parse(a) && Date.now() <= Date.parse(b) + 4 * 864e5);
@@ -152,6 +184,13 @@ function watch(item) {
   toast('Marked as watched.', () => { ids.forEach(id => delete state.hidden[id]); if (wasSaved) state.saved.push(wasSaved); save('hidden'); save('saved'); render(); });
 }
 
+function watchAll(list) {
+  const ids = list.flatMap(i => i.links.map(l => l.id));
+  ids.forEach(id => state.hidden[id] = Date.now());
+  save('hidden'); render();
+  toast(`Marked ${list.length} games as watched.`, () => { ids.forEach(id => delete state.hidden[id]); save('hidden'); render(); });
+}
+
 // Short "Hornets at Raptors" from a long title; the full title if no matchup is found.
 const SEP = /\s(vs\.?|v\.?|at|@)\s/i;
 function headline(title) {
@@ -180,7 +219,7 @@ function card(item) {
     el('h3', { title: item.title }, link(item.links[0], headline(item.title))),
     link(item.links[0], el('img', { src: item.thumb, alt: '', loading: 'lazy' })),
     el('div', {},
-      el('p', {}, ...item.links.flatMap((l, n) => [n ? ', ' : '', link(l, l.channel)]), el('small', { textContent: ` · ${age}h ago${stars}` })),
+      el('p', {}, Date.parse(item.published) > baseline && el('span', { className: 'new', textContent: 'NEW' }), ...item.links.flatMap((l, n) => [n ? ', ' : '', link(l, l.channel)]), el('small', { textContent: ` · ${age}h ago${stars}` })),
       el('div', { className: 'actions' },
         el('button', { textContent: 'Copy link', onclick: copy }),
         el('button', { textContent: isSaved ? 'Remove' : 'Save for later', onclick: () => { state.saved = isSaved ? state.saved.filter(s => s.id !== item.id) : [...state.saved, item]; save('saved'); render(); } }))));
@@ -188,16 +227,29 @@ function card(item) {
 
 function closePanel() { panel = ''; reqOpen = false; drawPanel(); render(); }
 
+// Updates the count on each sport button (games not yet watched, in the 24h/48h window).
+function refreshBadges() {
+  document.querySelectorAll('#panel .chip').forEach(b => {
+    const k = b.dataset.key, s = data.sports[k], n = countFor(k), badge = b.querySelector('.count');
+    badge.textContent = n; badge.hidden = !n;
+    b.classList.toggle('zero', !n); b.classList.toggle('off', !inSeason(s));
+    b.title = `${s.label}: ${n ? n + (n > 1 ? ' games' : ' game') + ' in the last ' + state.hours + 'h' : 'no games right now'}` + (inSeason(s) ? '' : ' (off-season)');
+  });
+}
+
 function drawPanel() {
   if (panel !== 'open') { $('panel').replaceChildren(); return; }
   state.sports ??= [];
-  const visible = Object.entries(data.sports).filter(([, s]) => shown(s)).sort((a, b) => inSeason(b[1]) - inSeason(a[1]));
+  // Pro sports first, then college. Inside each group, in-season first.
+  const group = s => (s.order ?? 99) < 10 ? 0 : 1;
+  const visible = Object.entries(data.sports).filter(([, s]) => shown(s))
+    .sort((a, b) => group(a[1]) - group(b[1]) || inSeason(b[1]) - inSeason(a[1]) || (a[1].order ?? 99) - (b[1].order ?? 99));
 
   // Left column: one compact row of sport buttons (in season first, off season dimmed).
   const chip = ([k, s]) => {
-    const on = inSeason(s);
-    const b = el('button', { className: 'chip' + (on ? '' : ' off'), textContent: s.short, title: s.label + (on ? '' : ' (off-season)'), ariaPressed: String(state.sports.includes(k)),
-      onclick: () => { state.sports = state.sports.includes(k) ? state.sports.filter(x => x !== k) : [...state.sports, k]; b.ariaPressed = String(state.sports.includes(k)); save('sports'); render(); } });
+    const b = el('button', { className: 'chip', ariaPressed: String(state.sports.includes(k)),
+      onclick: () => { state.sports = state.sports.includes(k) ? state.sports.filter(x => x !== k) : [...state.sports, k]; b.ariaPressed = String(state.sports.includes(k)); save('sports'); render(); } }, s.short, el('span', { className: 'count' }));
+    b.dataset.key = k;
     return b;
   };
 
@@ -207,8 +259,8 @@ function drawPanel() {
     const kids = [];
     kids.push(el('button', { className: 'linkbtn', textContent: 'Don’t see your sport?', onclick: () => { reqOpen = !reqOpen; reqSport = ''; drawReq(); } }));
     if (reqOpen) {
-      const sp = el('input', { type: 'text', maxLength: 30, value: reqSport, placeholder: 'Sport, e.g. Cricket', ariaLabel: 'Sport name' });
-      const ch = el('input', { type: 'text', maxLength: 300, placeholder: 'YouTube channel: @handle or link', ariaLabel: 'YouTube channel' });
+      const sp = el('input', { type: 'text', id: 'rq-sport', maxLength: 30, value: reqSport, placeholder: 'Cricket' });
+      const ch = el('input', { type: 'text', id: 'rq-chan', maxLength: 300, placeholder: '@handle or YouTube channel link' });
       const err = el('p', { className: 'err', hidden: true });
       const send = () => {
         const sport = sp.value.trim().replace(/\s+/g, ' ');
@@ -220,8 +272,11 @@ function drawPanel() {
         window.open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
         reqOpen = false; reqSport = ''; drawPanel(); render();
       };
-      kids.push(el('div', { className: 'addrow' }, sp, ch, el('button', { textContent: 'Request on GitHub', onclick: send })),
-        el('small', { textContent: 'Needs a free GitHub account. Highlight channels only.' }), err);
+      kids.push(el('div', { className: 'reqform' },
+        el('label', { className: 'f', htmlFor: 'rq-sport', textContent: 'Sport' }), sp,
+        el('label', { className: 'f', htmlFor: 'rq-chan', textContent: 'YouTube channel' }), ch,
+        el('button', { className: 'primary', textContent: 'Request on GitHub', onclick: send }),
+        el('small', { textContent: 'Needs a free GitHub account. Highlight channels only.' }), err));
     }
     state.requests.forEach((r, i) => kids.push(el('p', { className: 'pending' }, `${r.sport}: Requested, pending`,
       el('button', { textContent: '×', ariaLabel: 'Remove request for ' + r.sport, onclick: () => { state.requests.splice(i, 1); save('requests'); drawReq(); } }))));
@@ -243,7 +298,7 @@ function drawPanel() {
           onclick: () => { state.favs = rawFavs().filter((_, j) => j !== i).join('\n'); save('favs'); drawChips(); render(); } }));
     }) : [el('small', { textContent: 'No favorites yet.' })]));
   };
-  const name = el('input', { type: 'text', maxLength: 60, placeholder: 'Name, e.g. Stephen Curry or Celtics', ariaLabel: 'Favorite name' });
+  const name = el('input', { type: 'text', maxLength: 60, id: 'fv-name', placeholder: 'e.g. Curry or Celtics' });
   const kind = el('select', { ariaLabel: 'Player or team' }, el('option', { value: 'player', textContent: 'Player' }), el('option', { value: 'team', textContent: 'Team' }));
   const sport = el('select', { ariaLabel: 'Sport' }, el('option', { value: '', textContent: 'Any sport' }),
     ...visible.map(([k, s]) => el('option', { value: k, textContent: s.short })), el('option', { value: '__other', textContent: 'Another sport…' }));
@@ -270,8 +325,10 @@ function drawPanel() {
       el('section', {}, el('h2', { textContent: 'Sports' }), el('div', { className: 'chiprow' }, ...visible.map(chip)), reqBox),
       el('section', {}, el('h2', { textContent: 'Favorites' }),
         el('small', { textContent: 'Games with your favorites get a gold outline and their own tab.' }),
-        el('div', { className: 'addrow' }, name, kind, sport, other, el('button', { textContent: 'Add', onclick: add })),
-        chips))));
+        el('div', { className: 'fform' }, el('label', { className: 'f', htmlFor: 'fv-name', textContent: 'Add a favorite' }), name,
+          el('div', { className: 'addrow' }, kind, sport, other, el('button', { className: 'primary', textContent: 'Add', onclick: add }))),
+        el('div', { style: 'margin-top:10px' }, chips)))));
+  refreshBadges();
 }
 
 function setNote(...kids) {
@@ -298,9 +355,8 @@ function render() {
   $('summary').hidden = !!panel || !names.length;
   $('summary').textContent = 'Showing ' + names.join(', ') + (nf ? ` · ${nf} favorite${nf > 1 ? 's' : ''}` : '');
 
-  const eligible = data.items.filter(i => chosen.includes(i.sport) && Date.parse(i.published) >= since &&
-    (i.kind === 'game' || matches(i).some(f => f.type === 'player')));
-  const fresh = eligible.filter(i => !i.links.some(l => state.hidden[l.id]) && !state.saved.some(s => s.id === i.id || s.links.some(a => i.links.some(b => a.id === b.id))));
+  const inRange = data.items.filter(i => chosen.includes(i.sport) && Date.parse(i.published) >= since && eligible(i));
+  const fresh = inRange.filter(unseen);
   const sportTabs = chosen.map(k => ({ key: k, label: data.sports[k].short, full: data.sports[k].label, list: fresh.filter(i => i.sport === k) }));
   // Tabs with nothing in them are left off. The Saved tab ignores the 24h/48h choice.
   const tabs = [...sportTabs,
@@ -320,12 +376,18 @@ function render() {
   $('idle').hidden = !tab || !idle.length;
   $('idle').firstChild.textContent = 'No games: ' + idle.join(', ') + '.';
 
+  const bulk = $('bulk');
+  bulk.hidden = !(tab && tab.key !== 'saved' && tab.list.length > 1);
+  bulk.replaceChildren(...(bulk.hidden ? [] : [el('button', { textContent: `Mark all ${tab.list.length} watched`, onclick: () => watchAll(tab.list) })]));
+
   if (!tab) {
     const msg = !chosen.length ? 'Choose your sports above.'
-      : eligible.length ? 'You’re all caught up.'
+      : inRange.length ? 'You’re all caught up.'
       : `No new games in the last ${state.hours} hours.` + (state.hours === 24 ? ' Try 48h.' : '');
     $('main').replaceChildren(el('p', { className: 'empty', textContent: msg }));
   } else $('main').replaceChildren(el('div', { className: 'grid' }, ...tab.list.map(card)));
+  refreshBadges();
+  touch();
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel) closePanel(); });
@@ -343,6 +405,15 @@ async function start() {
   if (state.requests.length !== before) save('requests');
   drawPanel(); render();
 }
+// Add to home screen: a button where the browser offers it, a short tip on iPhone/iPad.
+let installEvent;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvent = e;
+  $('install').replaceChildren(el('button', { className: 'linkbtn', textContent: 'Install as an app', onclick: () => { installEvent.prompt(); installEvent = null; $('install').replaceChildren(); } }));
+});
+if (!standalone && /iphone|ipad/i.test(navigator.userAgent)) $('install').textContent = 'To install: tap Share, then Add to Home Screen.';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 start();
 </script>
 </body>
