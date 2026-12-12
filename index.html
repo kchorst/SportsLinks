@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Links</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f9;--fg:#161b26;--card:#fff;--line:#cfd6e4;--accent:#4a629a;--on-accent:#fff;--band:#4a629a;--fav:#e8a100;--warn:#b45309;--bad:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#11151f;--fg:#e8ecf4;--card:#1a2030;--line:#2f3850;--accent:#8fa6dd;--on-accent:#11151f;--band:#34466f;--warn:#f0b429;--bad:#ff8a80}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.band{background:var(--band);color:#fff}
+.band .wrap{padding-top:8px;padding-bottom:10px}
+.band a{color:#fff;text-decoration:none}.band a:hover{text-decoration:underline}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem}
+.crumbs span{opacity:.7}
+.band h1{margin:2px 0 0;font-size:1.7rem;font-weight:300;line-height:1.2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.band h1 small{font-size:.95rem;opacity:.85}
+@media(max-width:600px){.band h1 small{display:none}}
+#top{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+#top .label{font-size:1rem;font-weight:600;margin-right:2px}
+#top .settings{margin-left:auto}
+#summary{margin:6px 0 0;font-size:.85rem;opacity:.85}
+.banner{margin:12px 0 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:8px;font-size:.95rem}
+.banner strong{display:block}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;border-bottom:3px solid var(--accent);margin:12px 0}
+#tabs button{font-size:1.05rem;font-weight:600;border-radius:8px 8px 0 0;border-bottom:0;padding:8px 14px}
+#tabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#tabs button.right{margin-left:auto}
+#idle{margin:-4px 0 12px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:12px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panelhead strong{font-size:1.05rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.cols>section+section{border-left:1px solid var(--line);padding-left:16px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.cols>section+section{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}}
+.panel h2{font-size:.95rem;margin:0 0 6px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}
+.chip{border-radius:999px;padding:8px 14px;min-height:40px}
+.chip.off{opacity:.55}
+.fav-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 4px 2px 14px;min-height:40px}
+.fav-chip .x{border:0;background:none;font-size:1.3rem;line-height:1;padding:4px 10px;min-height:36px}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.addrow input{flex:1 1 160px;min-width:0}
+.linkbtn{border:0;background:none;padding:2px 0;color:var(--accent);text-decoration:underline;font-size:.85rem}
+.err{color:var(--bad);font-size:.85rem;margin:4px 0 0}
+.pending{font-size:.85rem;margin:4px 0 0}
+.pending button{border:0;background:none;padding:0 6px;font-size:1.1rem;line-height:1}
+.empty{margin:24px 0;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+article.fav{border:3px solid var(--fav)}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+article div{padding:6px 8px 8px}article p{margin:4px 0;font-size:.85rem}
+article h3{margin:0;padding:6px 8px;font-size:1.05rem;line-height:1.2}
+article .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+article button{font-size:.85rem;padding:8px 10px;min-height:36px}
+a{color:var(--accent)}small{opacity:.85}
+footer{padding-bottom:24px}
+#toast{position:fixed;bottom:16px;left:16px}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="https://kchorst.com/">kchorst.com</a><span aria-hidden="true">›</span>
+      <a href="https://kchorst.github.io/">kchorst.github.io</a><span aria-hidden="true">›</span>
+      <a href="https://github.com/kchorst/SportsLinks" target="_blank" rel="noopener">Source code ↗</a>
+    </nav>
+    <h1>Sports Links <small>Recent sports highlights on one page</small></h1>
+  </div>
+</header>
+<div class="wrap">
+  <div id="top"></div>
+  <p id="summary" hidden></p>
+  <div id="panel"></div>
+  <div id="note" class="banner" role="status" hidden></div>
+  <div id="tabs" role="tablist"></div>
+  <p id="idle" hidden><small></small></p>
+  <main id="main"></main>
+  <footer><p><small><span id="updated"></span>Videos come from YouTube (<a href="https://www.youtube.com/t/terms">Terms</a>, <a href="https://policies.google.com/privacy">Google privacy</a>). Your choices stay in this browser.</small></p></footer>
+</div>
+<div id="toast"></div>
+<script>
+const REPO = 'kchorst/SportsLinks';
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('sl.' + k)) ?? d; } catch { return d; } };
+const state = { sports: load('sports', null), hours: load('hours', 24), favs: load('favs', ''), tab: load('tab', ''), hidden: load('hidden', {}), saved: load('saved', []), requests: load('requests', []) };
+const save = k => { try { localStorage.setItem('sl.' + k, JSON.stringify(state[k])); } catch {} };
+let data, panel = state.sports ? '' : 'open', timer, reqOpen = false, reqSport = '';
+
+// Sport keys renamed in this version keep working for people who chose them earlier.
+const OLD = { cfb: 'ncaaf', wcbb: 'ncaaw' }, fix = k => OLD[k] ?? k;
+if (state.sports) { state.sports = state.sports.map(fix); save('sports'); }
+state.tab = fix(state.tab);
+state.favs = state.favs.split('\n').map(l => { const f = l.split(','); if (f.length > 3) f[3] = fix(f[3].trim()); return f.join(','); }).join('\n'); save('favs');
+
+// Favorites are stored as lines "type,name,team,sport" (the team column is not used).
+const rawFavs = () => state.favs.split('\n').filter(l => { const f = l.split(',').map(s => s.trim()); return f[1] && /^(player|team)$/i.test(f[0]); });
+const favorites = () => rawFavs().map(l => l.split(',').map(s => s.trim())).map(([type, name, , sport]) => ({ type: type.toLowerCase(), name, sport }));
+const has = (text, name) => new RegExp('(^|\\W)' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|\\W)', 'i').test(text);
+const sportOk = (f, i) => !f.sport || [i.sport, data.sports[i.sport].label, data.sports[i.sport].short].some(s => s && s.toLowerCase() === f.sport.toLowerCase());
+// A team matches the title (full name or nickname); a player matches title or description.
+const matches = i => favorites().filter(f => sportOk(f, i) && (f.type === 'team'
+  ? has(i.title, f.name) || (/^(nba|nfl|mlb|nhl)$/.test(i.sport) && has(i.title, f.name.split(' ').pop()))
+  : has(i.title + ' ' + (i.kind === 'game' ? i.desc : ''), f.name)));
+
+// ---- seasons ----
+const inWindow = s => (s.windows ?? []).some(([a, b]) => Date.now() >= Date.parse(a) && Date.now() <= Date.parse(b) + 4 * 864e5);
+const shown = s => !s.windows || inWindow(s);                       // windowed sports (World Cup) hide outside the tournament
+const inSeason = s => s.windows ? inWindow(s) : s.months.includes(new Date().getMonth() + 1);
+const carried = name => Object.values(data.sports).some(s => [s.label, s.short].some(x => x.toLowerCase() === name.toLowerCase()));
+const hasKey = name => Object.keys(data.sports).includes(name);
+
+// ---- sport requests ----
+const SPORT_RE = /^(?=.{3,30}$)[A-Za-z]+(?: [A-Za-z]+)*$/;
+// Pulls "@handle" or "/channel/UC..." out of whatever was pasted. Videos, playlists and other sites are refused.
+function parseChannel(text) {
+  const t = text.trim();
+  const m = t.match(/youtube\.com\/(@[A-Za-z0-9._-]{3,30}|channel\/UC[A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/);
+  if (m) return { channel: m[1].startsWith('@') ? m[1] : 'https://www.youtube.com/' + m[1] };
+  const h = t.match(/(?:^|\s)(@[A-Za-z0-9._-]{3,30})(?=\s|$)/);
+  if (h && !/https?:|youtu\.be|\.com\//i.test(t)) return { channel: h[1] };
+  if (/youtu\.be\/|youtube\.com\/(watch|playlist|shorts|live|embed)|[?&](v|list)=/i.test(t)) return { error: 'That looks like a video or playlist. Paste the channel’s @handle or channel link.' };
+  if (/https?:|\.[a-z]{2,}\//i.test(t)) return { error: 'Only YouTube channels are accepted.' };
+  return { error: 'Enter the channel as @handle or paste its YouTube link.' };
+}
+const isPending = name => state.requests.some(r => r.sport.toLowerCase() === name.toLowerCase());
+function openRequest(sport = '') { reqOpen = true; reqSport = sport; panel = 'open'; drawPanel(); render(); }
+
+function toast(text, undo) {
+  clearTimeout(timer);
+  $('toast').replaceChildren(el('div', { className: 'panel' }, text + ' ', undo && el('button', { textContent: 'Undo', onclick: () => { undo(); $('toast').replaceChildren(); } })));
+  timer = setTimeout(() => $('toast').replaceChildren(), 6000);
+}
+
+function watch(item) {
+  const wasSaved = state.saved.find(s => s.id === item.id);
+  const ids = item.links.map(l => l.id);
+  ids.forEach(id => state.hidden[id] = Date.now());
+  state.saved = state.saved.filter(s => s.id !== item.id);
+  save('hidden'); save('saved');
+  setTimeout(render, 0);
+  toast('Marked as watched.', () => { ids.forEach(id => delete state.hidden[id]); if (wasSaved) state.saved.push(wasSaved); save('hidden'); save('saved'); render(); });
+}
+
+// Short "Hornets at Raptors" from a long title; the full title if no matchup is found.
+const SEP = /\s(vs\.?|v\.?|at|@)\s/i;
+function headline(title) {
+  const part = title.split('|').find(p => SEP.test(p));
+  if (!part) return title;
+  const short = part.replace(/^\s*[^:]*(extended|highlights|recap)[^:]*:/i, '')
+    .replace(/\b(full|extended|condensed)?\s*(game)?\s*(highlights|recap)\b.*$/i, '').replace(/\s-\s.*$/, '').trim();
+  const caps = short.replace(SEP, ' ');
+  return caps === caps.toUpperCase() ? short.toLowerCase().replace(/(^|\s)([a-z0-9])/g, (m, a, b) => a + b.toUpperCase()).replace(/ (At|Vs\.?|V\.?) /, m => m.toLowerCase()) : short;
+}
+
+function card(item) {
+  const url = l => 'https://www.youtube.com/watch?v=' + l.id;
+  const link = (l, ...kids) => el('a', { href: url(l), target: '_blank', rel: 'noopener', onclick: () => watch(item), onauxclick: e => e.button === 1 && watch(item) }, ...kids);
+  const hits = matches(item), isSaved = state.saved.some(s => s.id === item.id);
+  const age = Math.max(1, Math.round((Date.now() - Date.parse(item.published)) / 36e5));
+  const stars = hits.filter(f => f.type === 'player').map(f => ', ★ ' + f.name).join('');
+  const copy = e => {
+    const b = e.currentTarget, u = url(item.links[0]);
+    navigator.clipboard.writeText(u).then(() => {
+      b.textContent = 'Copied ✓'; clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = 'Copy link'; }, 2000);
+    }, () => prompt('Copy this link', u));
+  };
+  return el('article', { className: hits.length ? 'fav' : '' },
+    el('h3', { title: item.title }, link(item.links[0], headline(item.title))),
+    link(item.links[0], el('img', { src: item.thumb, alt: '', loading: 'lazy' })),
+    el('div', {},
+      el('p', {}, ...item.links.flatMap((l, n) => [n ? ', ' : '', link(l, l.channel)]), el('small', { textContent: ` · ${age}h ago${stars}` })),
+      el('div', { className: 'actions' },
+        el('button', { textContent: 'Copy link', onclick: copy }),
+        el('button', { textContent: isSaved ? 'Remove' : 'Save for later', onclick: () => { state.saved = isSaved ? state.saved.filter(s => s.id !== item.id) : [...state.saved, item]; save('saved'); render(); } }))));
+}
+
+function closePanel() { panel = ''; reqOpen = false; drawPanel(); render(); }
+
+function drawPanel() {
+  if (panel !== 'open') { $('panel').replaceChildren(); return; }
+  state.sports ??= [];
+  const visible = Object.entries(data.sports).filter(([, s]) => shown(s)).sort((a, b) => inSeason(b[1]) - inSeason(a[1]));
+
+  // Left column: one compact row of sport buttons (in season first, off season dimmed).
+  const chip = ([k, s]) => {
+    const on = inSeason(s);
+    const b = el('button', { className: 'chip' + (on ? '' : ' off'), textContent: s.short, title: s.label + (on ? '' : ' (off-season)'), ariaPressed: String(state.sports.includes(k)),
+      onclick: () => { state.sports = state.sports.includes(k) ? state.sports.filter(x => x !== k) : [...state.sports, k]; b.ariaPressed = String(state.sports.includes(k)); save('sports'); render(); } });
+    return b;
+  };
+
+  // Request a sport: quiet link, then a small form.
+  const reqBox = el('div', {});
+  const drawReq = () => {
+    const kids = [];
+    kids.push(el('button', { className: 'linkbtn', textContent: 'Don’t see your sport?', onclick: () => { reqOpen = !reqOpen; reqSport = ''; drawReq(); } }));
+    if (reqOpen) {
+      const sp = el('input', { type: 'text', maxLength: 30, value: reqSport, placeholder: 'Sport, e.g. Cricket', ariaLabel: 'Sport name' });
+      const ch = el('input', { type: 'text', maxLength: 300, placeholder: 'YouTube channel: @handle or link', ariaLabel: 'YouTube channel' });
+      const err = el('p', { className: 'err', hidden: true });
+      const send = () => {
+        const sport = sp.value.trim().replace(/\s+/g, ' ');
+        const parsed = parseChannel(ch.value);
+        const msg = !SPORT_RE.test(sport) ? 'Sport: 3 to 30 letters, no numbers or symbols.' : parsed.error;
+        if (msg) { err.textContent = msg; err.hidden = false; return; }
+        if (!isPending(sport)) { state.requests.push({ sport, channel: parsed.channel, at: Date.now() }); save('requests'); }
+        const q = new URLSearchParams({ template: 'sport-request.yml', title: 'Sport request: ' + sport, sport, channel: parsed.channel });
+        window.open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
+        reqOpen = false; reqSport = ''; drawPanel(); render();
+      };
+      kids.push(el('div', { className: 'addrow' }, sp, ch, el('button', { textContent: 'Request on GitHub', onclick: send })),
+        el('small', { textContent: 'Needs a free GitHub account. Highlight channels only.' }), err);
+    }
+    state.requests.forEach((r, i) => kids.push(el('p', { className: 'pending' }, `${r.sport}: Requested, pending`,
+      el('button', { textContent: '×', ariaLabel: 'Remove request for ' + r.sport, onclick: () => { state.requests.splice(i, 1); save('requests'); drawReq(); } }))));
+    reqBox.replaceChildren(...kids);
+  };
+  drawReq();
+
+  // Right column: favorites form plus removable chips.
+  const chips = el('div', { className: 'chiprow' });
+  const drawChips = () => {
+    const list = favorites();
+    chips.replaceChildren(...(list.length ? list.map((f, i) => {
+      const unknown = f.sport && !hasKey(f.sport) && !carried(f.sport);
+      return el('span', { className: 'fav-chip' },
+        f.name, el('small', { textContent: ' ' + f.type + (f.sport ? ', ' + (data.sports[f.sport]?.short ?? f.sport) : '') }),
+        unknown && (isPending(f.sport) ? el('small', { textContent: ' Requested, pending' })
+          : el('button', { className: 'linkbtn', textContent: 'Suggest it?', onclick: () => openRequest(f.sport) })),
+        el('button', { className: 'x', textContent: '×', ariaLabel: 'Remove ' + f.name,
+          onclick: () => { state.favs = rawFavs().filter((_, j) => j !== i).join('\n'); save('favs'); drawChips(); render(); } }));
+    }) : [el('small', { textContent: 'No favorites yet.' })]));
+  };
+  const name = el('input', { type: 'text', maxLength: 60, placeholder: 'Name, e.g. Stephen Curry or Celtics', ariaLabel: 'Favorite name' });
+  const kind = el('select', { ariaLabel: 'Player or team' }, el('option', { value: 'player', textContent: 'Player' }), el('option', { value: 'team', textContent: 'Team' }));
+  const sport = el('select', { ariaLabel: 'Sport' }, el('option', { value: '', textContent: 'Any sport' }),
+    ...visible.map(([k, s]) => el('option', { value: k, textContent: s.short })), el('option', { value: '__other', textContent: 'Another sport…' }));
+  const other = el('input', { type: 'text', maxLength: 30, placeholder: 'Sport name', ariaLabel: 'Other sport', hidden: true });
+  sport.onchange = () => { other.hidden = sport.value !== '__other'; if (!other.hidden) other.focus(); };
+  const add = () => {
+    const n = name.value.replace(/[,\n]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!n) { name.focus(); return; }
+    let sp = sport.value;
+    if (sp === '__other') {
+      sp = other.value.trim().replace(/\s+/g, ' ');
+      if (!SPORT_RE.test(sp)) { other.focus(); return; }
+    }
+    const dup = favorites().some(f => f.type === kind.value && f.name.toLowerCase() === n.toLowerCase() && (f.sport || '') === sp);
+    if (!dup) { state.favs = [...rawFavs(), `${kind.value},${n},,${sp}`].join('\n'); save('favs'); }
+    name.value = ''; other.value = ''; name.focus(); drawChips(); render();
+  };
+  name.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+  drawChips();
+
+  $('panel').replaceChildren(el('div', { className: 'panel' },
+    el('div', { className: 'panelhead' }, el('strong', { textContent: 'Sports & favorites' }), el('button', { textContent: 'Done', onclick: closePanel })),
+    el('div', { className: 'cols' },
+      el('section', {}, el('h2', { textContent: 'Sports' }), el('div', { className: 'chiprow' }, ...visible.map(chip)), reqBox),
+      el('section', {}, el('h2', { textContent: 'Favorites' }),
+        el('small', { textContent: 'Games with your favorites get a gold outline and their own tab.' }),
+        el('div', { className: 'addrow' }, name, kind, sport, other, el('button', { textContent: 'Add', onclick: add })),
+        chips))));
+}
+
+function setNote(...kids) {
+  $('note').replaceChildren(...kids);
+  $('note').hidden = !kids.length;
+}
+
+function render() {
+  const hrs = h => el('button', { textContent: h + 'h', ariaPressed: String(state.hours === h), onclick: () => { state.hours = h; save('hours'); render(); } });
+  const updated = new Date(data.updated);
+  const hoursOld = Math.floor((Date.now() - updated) / 36e5);
+  $('top').replaceChildren(el('span', { className: 'label', textContent: 'Show last' }), hrs(24), hrs(48),
+    el('button', { className: 'settings', textContent: 'Sports & favorites ' + (panel ? '▴' : '▾'), ariaExpanded: String(!!panel), onclick: () => { panel = panel ? '' : 'open'; drawPanel(); render(); } }));
+  $('updated').textContent = 'Last updated ' + updated.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. ';
+
+  // The banner appears only when something known went wrong.
+  const notes = [];
+  if (hoursOld >= 3) notes.push(el('strong', { textContent: `This list hasn’t refreshed for ${hoursOld} hours.` }), 'The newest games may be missing. It retries automatically, so check back soon.');
+  if (data.failed?.length) notes.push(el('div', { textContent: `Videos from ${data.failed.join(', ')} may be missing right now.` }));
+  setNote(...notes);
+
+  const chosen = (state.sports ?? []).filter(k => data.sports[k] && shown(data.sports[k])), since = Date.now() - state.hours * 36e5;
+  const names = chosen.map(k => data.sports[k].short), nf = favorites().length;
+  $('summary').hidden = !!panel || !names.length;
+  $('summary').textContent = 'Showing ' + names.join(', ') + (nf ? ` · ${nf} favorite${nf > 1 ? 's' : ''}` : '');
+
+  const eligible = data.items.filter(i => chosen.includes(i.sport) && Date.parse(i.published) >= since &&
+    (i.kind === 'game' || matches(i).some(f => f.type === 'player')));
+  const fresh = eligible.filter(i => !i.links.some(l => state.hidden[l.id]) && !state.saved.some(s => s.id === i.id || s.links.some(a => i.links.some(b => a.id === b.id))));
+  const sportTabs = chosen.map(k => ({ key: k, label: data.sports[k].short, full: data.sports[k].label, list: fresh.filter(i => i.sport === k) }));
+  // Tabs with nothing in them are left off. The Saved tab ignores the 24h/48h choice.
+  const tabs = [...sportTabs,
+    { key: 'fav', label: 'Favorites', full: 'Favorites', list: fresh.filter(i => matches(i).length) },
+    { key: 'saved', label: 'Saved', full: 'Saved', list: state.saved }].filter(t => t.list.length);
+  const tab = tabs.find(t => t.key === state.tab) ?? tabs[0];
+  const firstRight = tabs.findIndex(t => t.key === 'fav' || t.key === 'saved');
+
+  $('tabs').hidden = !tab;
+  $('tabs').replaceChildren(...tabs.map((t, n) => el('button', {
+    role: 'tab', ariaSelected: String(t === tab), textContent: `${t.label} (${t.list.length})`, title: t.full, ariaLabel: `${t.full}, ${t.list.length}`,
+    className: n === firstRight ? 'right' : '',
+    onclick: () => { state.tab = t.key; save('tab'); render(); } })));
+
+  // Chosen sports with nothing to show say so.
+  const idle = sportTabs.filter(t => !t.list.length).map(t => t.label + (inSeason(data.sports[t.key]) ? '' : ' (off-season)'));
+  $('idle').hidden = !tab || !idle.length;
+  $('idle').firstChild.textContent = 'No games: ' + idle.join(', ') + '.';
+
+  if (!tab) {
+    const msg = !chosen.length ? 'Choose your sports above.'
+      : eligible.length ? 'You’re all caught up.'
+      : `No new games in the last ${state.hours} hours.` + (state.hours === 24 ? ' Try 48h.' : '');
+    $('main').replaceChildren(el('p', { className: 'empty', textContent: msg }));
+  } else $('main').replaceChildren(el('div', { className: 'grid' }, ...tab.list.map(card)));
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel) closePanel(); });
+// A click outside the panel and the top row closes it. Capture phase, so it sees the real target before anything redraws.
+document.addEventListener('click', e => { if (panel && !e.target.closest('#panel, #top, #toast')) closePanel(); }, true);
+
+async function start() {
+  try {
+    data = await (await fetch('data.json', { cache: 'no-store' })).json();
+  } catch { setNote(el('strong', { textContent: 'The game list could not be loaded.' }), 'Reload in a few minutes.'); return; }
+  for (const [id, t] of Object.entries(state.hidden)) if (Date.now() - t > 7 * 864e5) delete state.hidden[id];
+  // A requested sport that now exists is approved: drop its "pending" line.
+  const before = state.requests.length;
+  state.requests = state.requests.filter(r => !carried(r.sport));
+  if (state.requests.length !== before) save('requests');
+  drawPanel(); render();
+}
+start();
+</script>
+</body>
+</html>
