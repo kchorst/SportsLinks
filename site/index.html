@@ -45,21 +45,23 @@ label.f{display:block;font-size:.8rem;font-weight:600;margin:8px 0 3px}
 .reqform,.fform{display:flex;flex-direction:column;margin-top:6px;max-width:440px}
 .reqform input,.fform input[type=text]{width:100%;box-sizing:border-box}
 .reqform button{align-self:flex-start;margin-top:10px}
-.fform .addrow{margin:8px 0 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:12px}
+.fform .addrow{margin:6px 0 0}
+.fform{margin-top:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}
 .panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .panelhead strong{font-size:1.05rem}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
 .cols>section+section{border-left:1px solid var(--line);padding-left:16px}
 @media(max-width:700px){.cols{grid-template-columns:1fr}.cols>section+section{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}}
-.panel h2{font-size:.95rem;margin:0 0 6px}
+.panel h2{font-size:.95rem;margin:0 0 4px}
+.panel h2[title]{cursor:help}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}
-.sportgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px 10px;margin:4px 0 0}
-.sp{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 4px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.sportgrid{display:flex;flex-wrap:wrap;gap:0 4px;margin:0}
+.sp{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 8px 0 4px;border-radius:6px;cursor:pointer;font-size:.95rem}
 .sp:hover{background:var(--btn)}
 .sp.off,.sp.zero{opacity:.55}
 .sp input{width:18px;height:18px;margin:0;padding:0;border:0;box-shadow:none;background:none;accent-color:var(--accent);flex:none}
-.sp .count{margin-left:auto}
+.sp .count{margin-left:0}
 .count{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:.72rem;font-weight:700;line-height:1;padding:3px 7px;min-width:1.1em;text-align:center}
 .fav-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 4px 2px 14px;min-height:40px}
 .fav-chip .x{border:0;background:none;font-size:1.3rem;line-height:1;padding:4px 10px;min-height:36px}
@@ -125,7 +127,7 @@ if (NOW - lastActive > 30 * 60e3) baseline = lastActive;
 const touch = () => { try { localStorage.setItem('sl.baseline', JSON.stringify(baseline)); localStorage.setItem('sl.active', JSON.stringify(Date.now())); } catch {} };
 touch();
 const save = k => { try { localStorage.setItem('sl.' + k, JSON.stringify(state[k])); } catch {} };
-let data, panel = state.sports ? '' : 'open', timer, reqOpen = false, reqSport = '';
+let data, panel = state.sports ? '' : 'open', timer, reqOpen = false, reqSport = '', favOpen = false;
 
 // Sport keys renamed in this version keep working for people who chose them earlier.
 const OLD = { cfb: 'ncaaf', wcbb: 'ncaaw' }, fix = k => OLD[k] ?? k;
@@ -290,9 +292,11 @@ function drawPanel() {
 
   // Right column: favorites form plus removable chips.
   const chips = el('div', { className: 'chiprow' });
+  const toggle = el('button', { className: 'linkbtn', onclick: () => { favOpen = !favOpen; fform.hidden = !favOpen; toggle.textContent = favOpen ? '− Close' : '+ Add a favorite'; if (favOpen) name.focus(); } });
   const drawChips = () => {
     const list = favorites();
-    chips.replaceChildren(...(list.length ? list.map((f, i) => {
+    toggle.textContent = favOpen ? '− Close' : '+ Add a favorite';
+    chips.replaceChildren(...list.map((f, i) => {
       const unknown = f.sport && !hasKey(f.sport) && !carried(f.sport);
       return el('span', { className: 'fav-chip' },
         f.name, el('small', { textContent: ' ' + f.type + (f.sport ? ', ' + (data.sports[f.sport]?.short ?? f.sport) : '') }),
@@ -300,7 +304,7 @@ function drawPanel() {
           : el('button', { className: 'linkbtn', textContent: 'Suggest it?', onclick: () => openRequest(f.sport) })),
         el('button', { className: 'x', textContent: '×', ariaLabel: 'Remove ' + f.name,
           onclick: () => { state.favs = rawFavs().filter((_, j) => j !== i).join('\n'); save('favs'); drawChips(); render(); } }));
-    }) : [el('small', { textContent: 'No favorites yet.' })]));
+    }), ...(list.length ? [] : [el('small', { textContent: 'No favorites yet.' })]), toggle);
   };
   const name = el('input', { type: 'text', maxLength: 60, id: 'fv-name', placeholder: 'e.g. Curry or Celtics' });
   const kind = el('select', { ariaLabel: 'Player or team' }, el('option', { value: 'player', textContent: 'Player' }), el('option', { value: 'team', textContent: 'Team' }));
@@ -321,17 +325,17 @@ function drawPanel() {
     name.value = ''; other.value = ''; name.focus(); drawChips(); render();
   };
   name.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+  const fform = el('div', { className: 'fform', hidden: !favOpen },
+    el('label', { className: 'f', htmlFor: 'fv-name', textContent: 'Name' }), name,
+    el('div', { className: 'addrow' }, kind, sport, other, el('button', { className: 'primary', textContent: 'Add', onclick: add })));
   drawChips();
 
   $('panel').replaceChildren(el('div', { className: 'panel' },
     el('div', { className: 'panelhead' }, el('strong', { textContent: 'Sports & favorites' }), el('button', { textContent: 'Done', onclick: closePanel })),
     el('div', { className: 'cols' },
       el('section', {}, el('h2', { textContent: 'Sports' }), el('div', { className: 'sportgrid' }, ...visible.map(chip)), reqBox),
-      el('section', {}, el('h2', { textContent: 'Favorites' }),
-        el('small', { textContent: 'Games with your favorites get a gold outline and their own tab.' }),
-        el('div', { className: 'fform' }, el('label', { className: 'f', htmlFor: 'fv-name', textContent: 'Add a favorite' }), name,
-          el('div', { className: 'addrow' }, kind, sport, other, el('button', { className: 'primary', textContent: 'Add', onclick: add }))),
-        el('div', { style: 'margin-top:10px' }, chips)))));
+      el('section', {}, el('h2', { textContent: 'Favorites', title: 'Games with your favorites get a gold outline and their own tab.' }),
+        chips, fform))));
   refreshBadges();
 }
 
